@@ -89,7 +89,7 @@ const main = async () => {
   setOutput("commit-email", bot_commit_sign.email);
   saveState("token", accessToken.token);
 
-  info(`==> Welcome back! 🎉 ${installation.app_slug}!`);
+  info(`==> Welcome back! 🎉 ${app_info.slug}!`);
   info(`==> Token Alive for 60 seconds`);
 };
 

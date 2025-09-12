@@ -23707,7 +23707,7 @@ var main = async () => {
   (0, import_core.setOutput)("installation_id", installation.id);
   (0, import_core.setOutput)("commit-email", bot_commit_sign.email);
   (0, import_core.saveState)("token", accessToken.token);
-  (0, import_core.info)(`==> Welcome back! \u{1F389} ${installation.app_slug}!`);
+  (0, import_core.info)(`==> Welcome back! \u{1F389} ${app_info.slug}!`);
   (0, import_core.info)(`==> Token Alive for 60 seconds`);
 };
 main();
