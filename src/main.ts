@@ -1,11 +1,11 @@
 import {
+  debug,
   getInput,
+  info,
+  saveState,
   setFailed,
   setOutput,
-  saveState,
   setSecret,
-  info,
-  debug,
 } from "@actions/core";
 
 import * as jwt from "jsonwebtoken";
@@ -33,6 +33,19 @@ const main = async () => {
     algorithm: "RS256",
   });
 
+  const app_url = "https://api.github.com/app";
+
+  const appInfomationResult = await fetch(app_url, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${resultJWT}`,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+    },
+  });
+
+  const app_info = await appInfomationResult.json();
+
   const url = "https://api.github.com/app/installations";
   const resultInstallation = await fetch(url, {
     method: "GET",
@@ -48,8 +61,8 @@ const main = async () => {
   const installation = installations[0];
 
   const bot_commit_sign = {
-    name: installation.app_slug,
-    email: `${installation.app_id}+${installation.app_slug}@users.noreply.github.com`,
+    name: app_info.app_slug,
+    email: `${app_info.id}+${app_info.slug}@users.noreply.github.com`,
   };
 
   const resultAccessToken = await fetch(installation.access_tokens_url, {
@@ -71,7 +84,7 @@ const main = async () => {
   info("==> Setting the outputs...");
   setSecret(accessToken.token);
   setOutput("token", accessToken.token);
-  setOutput("app_slug", installation.app_slug);
+  setOutput("app_slug", app_info.slug);
   setOutput("installation_id", installation.id);
   setOutput("commit-email", bot_commit_sign.email);
   saveState("token", accessToken.token);
