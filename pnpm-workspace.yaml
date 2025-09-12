@@ -1,3 +1,0 @@
-onlyBuiltDependencies:
-  - '@atolycs/biome-config'
-  - lefthook
