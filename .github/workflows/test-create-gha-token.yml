@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check Run
-        uses: atolycs/create-gha-token@87481a3304c9560bded9684e4d39279e9baf0e2c # v1.0.1
+        uses: atolycs/create-gha-token@main # main
         id: generate-token
         with:
           app-id: ${{ secrets.APP_ID }}
