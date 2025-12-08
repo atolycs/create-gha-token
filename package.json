@@ -13,7 +13,7 @@
   "devDependencies": {
     "@atolycs/biome-config": "^0.2.5",
     "@types/jsonwebtoken": "^9.0.10",
-    "esbuild": "^0.25.9",
+    "esbuild": "^0.27.1",
     "typescript": "^5.9.2"
   },
   "dependencies": {
